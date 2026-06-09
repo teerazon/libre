@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จองห้องสมุด · LibSpace</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #FF6B35;
+    --orange-dark: #E8521C;
+    --orange-light: #FF8C5C;
+    --orange-pale: #FFF3ED;
+    --orange-soft: #FFD6BE;
+    --dark: #1A1A2E;
+    --mid: #4A4A6A;
+    --light: #9090AA;
+    --white: #FFFFFF;
+    --card-shadow: 0 4px 24px rgba(255,107,53,0.10);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--orange-pale);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--white);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 1px 0 rgba(255,107,53,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--dark);
+  }
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--orange);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .nav-badge {
+    background: var(--orange-pale);
+    color: var(--orange);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1.5px solid var(--orange-soft);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 56px 32px 32px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.03em;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero p {
+    color: var(--mid);
+    font-size: 1rem;
+    font-weight: 300;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; }
+    nav { padding: 0 16px; }
+    .hero { padding: 40px 16px 24px; }
+    .main { padding: 0 16px 60px; }
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--card-shadow);
+  }
+  .card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 18px;
+    background: var(--orange);
+    border-radius: 2px;
+  }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 18px; }
+  label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--mid);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  input[type="text"],
+  input[type="tel"],
+  input[type="date"],
+  select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #E8E8F0;
+    border-radius: var(--radius-sm);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.95rem;
+    color: var(--dark);
+    background: var(--white);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    appearance: none;
+  }
+  input:focus, select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(255,107,53,0.12);
+  }
+  input::placeholder { color: var(--light); }
+
+  /* ── ROOM PILLS ── */
+  .room-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .room-pill {
+    padding: 10px 12px;
+    border: 1.5px solid #E8E8F0;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--mid);
+    text-align: left;
+    transition: all .2s;
+    line-height: 1.3;
+  }
+  .room-pill:hover {
+    border-color: var(--orange-light);
+    background: var(--orange-pale);
+    color: var(--orange-dark);
+  }
+  .room-pill.selected {
+    border-color: var(--orange);
+    background: var(--orange-pale);
+    color: var(--orange-dark);
+    font-weight: 700;
+  }
+  .room-pill .room-cap {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--light);
+    margin-top: 2px;
+  }
+  .room-pill.selected .room-cap { color: var(--orange-light); }
+
+  /* ── TIME SLOTS ── */
+  .time-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .time-slot {
+    padding: 7px 14px;
+    border: 1.5px solid #E8E8F0;
+    border-radius: 20px;
+    background: var(--white);
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--mid);
+    transition: all .18s;
+  }
+  .time-slot:hover {
+    border-color: var(--orange-light);
+    color: var(--orange-dark);
+    background: var(--orange-pale);
+  }
+  .time-slot.selected {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .time-slot.booked {
+    background: #F5F5F5;
+    color: #BEBEBE;
+    border-color: #E8E8E8;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  /* ── SUBMIT ── */
+  .btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+  .btn-submit:hover { background: var(--orange-dark); }
+  .btn-submit:active { transform: scale(0.98); }
+
+  /* ── ERROR ── */
+  .error-msg {
+    font-size: 0.8rem;
+    color: #E53E3E;
+    margin-top: 4px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+  .field-error input, .field-error select {
+    border-color: #E53E3E !important;
+    box-shadow: 0 0 0 3px rgba(229,62,62,0.10) !important;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--dark);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+    opacity: 0;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  .toast.success { background: #2D6A4F; }
+  .toast.error-toast { background: #9B2335; }
+
+  /* ── BOOKING LIST ── */
+  .list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .list-count {
+    background: var(--orange-pale);
+    color: var(--orange-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+  .booking-item {
+    background: var(--orange-pale);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    position: relative;
+    border-left: 3px solid var(--orange);
+    transition: all .2s;
+  }
+  .booking-item:hover { background: #FFE8D8; }
+  .booking-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+  .booking-meta {
+    font-size: 0.82rem;
+    color: var(--mid);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .booking-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .booking-room-tag {
+    display: inline-block;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+  .btn-delete {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--light);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+    transition: color .15s, background .15s;
+    line-height: 1;
+  }
+  .btn-delete:hover { color: #E53E3E; background: #FFE8E8; }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--light);
+  }
+  .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 6px 14px;
+    border: 1.5px solid #E8E8F0;
+    border-radius: 20px;
+    background: var(--white);
+    color: var(--mid);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--white);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1.5px dashed var(--orange-soft);
+    margin: 20px 0;
+  }
+
+  /* ── MODAL CONFIRM ── */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(26,26,46,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: popIn .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn {
+    from { transform: scale(.9); opacity: 0; }
+    to   { transform: scale(1);  opacity: 1; }
+  }
+  .modal-icon { font-size: 2.4rem; margin-bottom: 12px; }
+  .modal h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+  .modal p  { font-size: 0.88rem; color: var(--mid); margin-bottom: 24px; }
+  .modal-actions { display: flex; gap: 10px; }
+  .btn-cancel {
+    flex: 1; padding: 11px; border: 1.5px solid #E8E8F0;
+    border-radius: var(--radius-sm); background: var(--white);
+    font-family: 'Sarabun', sans-serif; font-size: 0.95rem;
+    font-weight: 600; color: var(--mid); cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-cancel:hover { background: #F5F5F5; }
+  .btn-confirm-del {
+    flex: 1; padding: 11px; border: none;
+    border-radius: var(--radius-sm); background: #E53E3E;
+    font-family: 'Sarabun', sans-serif; font-size: 0.95rem;
+    font-weight: 700; color: var(--white); cursor: pointer;
+    transition: background .15s;
+  }
+  .btn-confirm-del:hover { background: #C53030; }
+
+  /* Scrollable list */
+  .booking-list-scroll { max-height: 520px; overflow-y: auto; }
+  .booking-list-scroll::-webkit-scrollbar { width: 4px; }
+  .booking-list-scroll::-webkit-scrollbar-track { background: transparent; }
+  .booking-list-scroll::-webkit-scrollbar-thumb { background: var(--orange-soft); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">📚</div>
+    LibSpace
+  </div>
+  <div class="nav-badge" id="navBadge">0 การจอง</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">🏛️ ระบบจองออนไลน์</div>
+  <h1>จองห้องสมุด<span>ออนไลน์</span></h1>
+  <p>เลือกห้อง วันที่ และเวลา — ยืนยันได้ทันที</p>
+</div>
+
+<!-- MAIN GRID -->
+<div class="main">
+
+  <!-- FORM CARD -->
+  <div class="card">
+    <div class="card-title">แบบฟอร์มจอง</div>
+
+    <!-- ชื่อ -->
+    <div class="form-group" id="fg-name">
+      <label>ชื่อ-นามสกุล</label>
+      <input type="text" id="inputName" placeholder="เช่น สมชาย ใจดี">
+      <div class="error-msg" id="err-name">กรุณากรอกชื่อ</div>
+    </div>
+
+    <!-- เบอร์โทร -->
+    <div class="form-group" id="fg-phone">
+      <label>เบอร์โทรศัพท์</label>
+      <input type="tel" id="inputPhone" placeholder="0812345678" maxlength="10">
+      <div class="error-msg" id="err-phone">กรุณากรอกเบอร์โทรให้ถูกต้อง (10 หลัก)</div>
+    </div>
+
+    <!-- ห้อง -->
+    <div class="form-group" id="fg-room">
+      <label>เลือกห้อง</label>
+      <div class="room-grid" id="roomGrid">
+        <button class="room-pill" data-room="ห้องอ่านหนังสือ" onclick="selectRoom(this)">
+          📖 ห้องอ่านหนังสือ
+          <span class="room-cap">รองรับ 20 คน</span>
+        </button>
+      </div>
+      <div class="error-msg" id="err-room">กรุณาเลือกห้อง</div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- วันที่ -->
+    <div class="form-group" id="fg-date">
+      <label>วันที่จอง</label>
+      <input type="date" id="inputDate" onchange="renderTimeSlots()">
+      <div class="error-msg" id="err-date">กรุณาเลือกวันที่</div>
+    </div>
+
+    <!-- เวลา -->
+    <div class="form-group" id="fg-time">
+      <label>ช่วงเวลา</label>
+      <div class="time-grid" id="timeGrid"></div>
+      <div class="error-msg" id="err-time">กรุณาเลือกช่วงเวลา</div>
+    </div>
+
+    <button class="btn-submit" onclick="submitBooking()">✅ ยืนยันการจอง</button>
+  </div>
+
+  <!-- LIST CARD -->
+  <div class="card">
+    <div class="list-header">
+      <div class="card-title" style="margin-bottom:0">รายการจองทั้งหมด</div>
+      <span class="list-count" id="listCount">0 รายการ</span>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" onclick="setFilter('all', this)">ทั้งหมด</button>
+      <button class="filter-btn" onclick="setFilter('ห้องอ่านหนังสือ', this)">📖 อ่านหนังสือ</button>
+      <button class="filter-btn" onclick="setFilter('ห้องกลุ่ม A', this)">👥 กลุ่ม A</button>
+      <button class="filter-btn" onclick="setFilter('ห้องกลุ่ม B', this)">👥 กลุ่ม B</button>
+      <button class="filter-btn" onclick="setFilter('ห้องมีเดีย', this)">🎬 มีเดีย</button>
+    </div>
+
+    <div class="booking-list-scroll" id="bookingList"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-icon">🗑️</div>
+    <h3>ยกเลิกการจอง?</h3>
+    <p id="modalDesc">คุณต้องการยกเลิกรายการนี้ใช่หรือไม่?</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">ไม่ใช่</button>
+      <button class="btn-confirm-del" onclick="confirmDelete()">ยืนยัน</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const TIME_SLOTS = [
+    '08:00–09:00','09:00–10:00','10:00–11:00','11:00–12:00',
+    '12:00–13:00','13:00–14:00','14:00–15:00','15:00–16:00',
+    '16:00–17:00','17:00–18:00'
+  ];
+
+  let bookings = JSON.parse(localStorage.getItem('libBookings') || '[]');
+  let selectedRoom = '';
+  let selectedTime = '';
+  let currentFilter = 'all';
+  let deleteTarget = null;
+
+  // ── Init ──
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('inputDate').min = today;
+  document.getElementById('inputDate').value = today;
+  renderTimeSlots();
+  renderList();
+
+  // ── Room ──
+  function selectRoom(el) {
+    document.querySelectorAll('.room-pill').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedRoom = el.dataset.room;
+    clearFieldError('fg-room', 'err-room');
+    renderTimeSlots();
+  }
+
+  // ── Time slots ──
+  function renderTimeSlots() {
+    const date = document.getElementById('inputDate').value;
+    const grid = document.getElementById('timeGrid');
+    grid.innerHTML = '';
+    TIME_SLOTS.forEach(slot => {
+      const btn = document.createElement('button');
+      btn.className = 'time-slot';
+      btn.textContent = slot;
+      const isBooked = bookings.some(b =>
+        b.date === date && b.room === selectedRoom && b.time === slot
+      );
+      if (isBooked) {
+        btn.classList.add('booked');
+        btn.disabled = true;
+        btn.title = 'ช่วงเวลานี้ถูกจองแล้ว';
+      } else {
+        btn.onclick = () => selectTime(btn, slot);
+      }
+      if (slot === selectedTime && !isBooked) btn.classList.add('selected');
+      grid.appendChild(btn);
+    });
+  }
+
+  function selectTime(el, slot) {
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedTime = slot;
+    clearFieldError('fg-time', 'err-time');
+  }
+
+  // ── Submit ──
+  function submitBooking() {
+    const name  = document.getElementById('inputName').value.trim();
+    const phone = document.getElementById('inputPhone').value.trim();
+    const date  = document.getElementById('inputDate').value;
+    let valid = true;
+
+    if (!name)  { showFieldError('fg-name','err-name'); valid = false; }
+    else clearFieldError('fg-name','err-name');
+
+    if (!phone || !/^0\d{9}$/.test(phone)) { showFieldError('fg-phone','err-phone'); valid = false; }
+    else clearFieldError('fg-phone','err-phone');
+
+    if (!selectedRoom) { showFieldError('fg-room','err-room'); valid = false; }
+    else clearFieldError('fg-room','err-room');
+
+    if (!date) { showFieldError('fg-date','err-date'); valid = false; }
+    else clearFieldError('fg-date','err-date');
+
+    if (!selectedTime) { showFieldError('fg-time','err-time'); valid = false; }
+    else clearFieldError('fg-time','err-time');
+
+    if (!valid) return;
+
+    // Check duplicate
+    const dup = bookings.some(b => b.date === date && b.room === selectedRoom && b.time === selectedTime);
+    if (dup) {
+      showToast('❌ ช่วงเวลานี้ถูกจองแล้ว', 'error-toast');
+      return;
+    }
+
+    const booking = {
+      id: Date.now().toString(),
+      name, phone, room: selectedRoom, date, time: selectedTime,
+      createdAt: new Date().toLocaleString('th-TH')
+    };
+    bookings.unshift(booking);
+    saveAndRender();
+    showToast('✅ จองสำเร็จ! ' + name, 'success');
+
+    // Reset form
+    document.getElementById('inputName').value = '';
+    document.getElementById('inputPhone').value = '';
+    selectedTime = '';
+    renderTimeSlots();
+  }
+
+  // ── Delete ──
+  function openDeleteModal(id) {
+    deleteTarget = id;
+    const b = bookings.find(x => x.id === id);
+    document.getElementById('modalDesc').textContent =
+      `${b.name} · ${b.room} · ${formatDate(b.date)} ${b.time}`;
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closeModal() {
+    document.getElementById('overlay').classList.remove('show');
+    deleteTarget = null;
+  }
+  function confirmDelete() {
+    if (!deleteTarget) return;
+    bookings = bookings.filter(b => b.id !== deleteTarget);
+    saveAndRender();
+    closeModal();
+    showToast('🗑️ ยกเลิกการจองแล้ว', '');
+  }
+
+  // ── Filter ──
+  function setFilter(val, el) {
+    currentFilter = val;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    renderList();
+  }
+
+  // ── Render list ──
+  function renderList() {
+    const list = document.getElementById('bookingList');
+    const filtered = currentFilter === 'all'
+      ? bookings
+      : bookings.filter(b => b.room === currentFilter);
+
+    document.getElementById('listCount').textContent = filtered.length + ' รายการ';
+    document.getElementById('navBadge').textContent = bookings.length + ' การจอง';
+
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p>ยังไม่มีรายการจอง<br>กรอกแบบฟอร์มด้านซ้ายเพื่อเริ่มจอง</p>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(b => `
+      <div class="booking-item">
+        <button class="btn-delete" onclick="openDeleteModal('${b.id}')" title="ยกเลิกการจอง">✕</button>
+        <div class="booking-room-tag">${b.room}</div>
+        <div class="booking-name">${escHtml(b.name)}</div>
+        <div class="booking-meta">
+          <span>📅 ${formatDate(b.date)}</span>
+          <span>🕐 ${b.time}</span>
+          <span>📱 ${escHtml(b.phone)}</span>
+        </div>
+        <div style="font-size:0.75rem;color:var(--light);margin-top:6px">จองเมื่อ ${b.createdAt}</div>
+      </div>
+    `).join('');
+  }
+
+  // ── Helpers ──
+  function saveAndRender() {
+    localStorage.setItem('libBookings', JSON.stringify(bookings));
+    renderList();
+    renderTimeSlots();
+  }
+  function formatDate(d) {
+    if (!d) return '';
+    const [y, m, day] = d.split('-');
+    const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.',
+                    'ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    return `${+day} ${months[+m-1]} ${+y+543}`;
+  }
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function showFieldError(fg, err) {
+    document.getElementById(fg).classList.add('field-error');
+    document.getElementById(err).classList.add('show');
+  }
+  function clearFieldError(fg, err) {
+    document.getElementById(fg).classList.remove('field-error');
+    document.getElementById(err).classList.remove('show');
+  }
+
+  let toastTimer;
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast ' + (type || '');
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Close modal on overlay click
+  document.getElementById('overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
